@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lallan Top Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">🍰 Lallan Top Bakery</div>
+
+    <ul class="nav-links">
+      <li><a href="#" onclick="showSection('home')">Home</a></li>
+      <li><a href="#" onclick="showSection('products')">Products</a></li>
+      <li><a href="#" onclick="showSection('about')">About</a></li>
+      <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+
+      <li>
+        <a href="#" onclick="showSection('cart')">
+          Cart <span id="cart-count" class="badge">0</span>
+        </a>
+      </li>
+
+      <li>
+        <button class="btn-action" id="auth-btn"
+          onclick="handleAuthClick()">
+          Login
+        </button>
+      </li>
+
+      <li>
+        <button onclick="toggleDarkMode()"
+          style="background:none;border:none;cursor:pointer;font-size:1.2rem;">
+          🌙
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="active">
+
+  <div class="hero">
+    <h1>Freshly Baked, Daily Delight</h1>
+
+    <p>
+      Handcrafted cakes, crispy cookies, and soft pastries
+      delivered straight to your door.
+    </p>
+
+    <br>
+
+    <button class="btn-action"
+      onclick="showSection('products')">
+      Order Now
+    </button>
+  </div>
+
+
+  <h2 style="margin-top:3rem;">
+    Featured Goods
+  </h2>
+
+  <div class="product-grid" id="featured-products"></div>
+
+</section>
+
+
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+<h2>Our Bakery Menu</h2>
+
+<div class="product-grid" id="all-products"></div>
+
+</section>
+
+
+
+
+<!-- CART -->
+
+<section id="cart">
+
+<h2>Your Shopping Cart</h2>
+
+<div id="cart-items-list"
+style="margin-top:1.5rem;">
+</div>
+
+
+<div style="margin-top:2rem;text-align:right;">
+
+<h3>
+Total: NPR
+<span id="cart-total">
+0.00
+</span>
+</h3>
+
+<br>
+
+<button class="btn-action"
+id="checkout-btn"
+onclick="showSection('checkout')">
+
+Proceed to Checkout
+
+</button>
+
+</div>
+
+</section>
+
+
+
+
+
+<!-- CHECKOUT -->
+
+<section id="checkout">
+
+<h2>
+Checkout & Delivery Scheduling
+</h2>
+
+
+<form id="checkout-form"
+style="max-width:600px;margin-top:1.5rem;"
+onsubmit="processOrder(event)">
+
+
+<div class="form-group">
+
+<label>
+Full Name
+</label>
+
+<input type="text"
+required
+placeholder="John Doe">
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Delivery Address
+</label>
+
+<textarea required
+rows="3"
+placeholder="Your address">
+</textarea>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Delivery Date & Time
+</label>
+
+<input type="datetime-local"
+required>
+
+</div>
+
+
+
+
+<div class="form-group">
+
+<label>
+Payment Method
+</label>
+
+
+<select required>
+
+<option>
+eSewa / Khalti / Fonepay (Demo)
+</option>
+
+<option>
+Cash on Delivery
+</option>
+
+</select>
+
+
+</div>
+
+
+<button class="btn-action"
+style="width:100%;padding:1rem;">
+
+Place Order
+
+</button>
+
+
+</form>
+
+
+</section>
+
+
+
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2>
+About Lallan Top Bakery
+</h2>
+
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:2rem;
+margin-top:1.5rem;
+align-items:center;">
+
+
+<div>
+
+<p>
+Founded with a passion for traditional baking,
+Lallan Top Bakery has been serving sweet memories
+since 2010.
+</p>
+
+
+<br>
+
+
+<p>
+<strong>
+Our Mission:
+</strong>
+
+To bring warmth, comfort, and joy to every home
+through exceptional baked goods.
+
+</p>
+
+
+</div>
+
+
+
+<img src="images/redvelvetcake.webp"
+style="width:100%;border-radius:10px;"
+alt="Bakery Special">
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+
+<h2>
+Contact Us
+</h2>
+
+
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:2rem;
+margin-top:1.5rem;">
+
+
+
+<div>
+
+<h3>
+Visit Our Shop
+</h3>
+
+
+<p>
+📍 Kathmandu, Nepal
+</p>
+
+
+<p>
+📞 +977 9800000000
+</p>
+
+
+<p>
+✉️ hello@lallantopbakery.com
+</p>
+
+
+</div>
+
+
+
+<form onsubmit="
+alert('Thank you for contacting us!');
+event.preventDefault();
+">
+
+
+<div class="form-group">
+
+<label>
+Your Name
+</label>
+
+<input type="text" required>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Your Email
+</label>
+
+<input type="email" required>
+
+</div>
+
+
+
+<div class="form-group">
+
+<label>
+Message
+</label>
+
+<textarea rows="4" required></textarea>
+
+</div>
+
+
+
+<button class="btn-action">
+Send Message
+</button>
+
+
+</form>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
